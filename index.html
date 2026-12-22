@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="باتشينو فيتنس — تتبّع تمارينك، سجّل مجموعاتك، وشوف تقدمك.">
+<title>باتشينو فيتنس — تتبّع التمارين</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== الدخول ===== -->
+  <section class="screen" id="screen-auth" data-screen="auth">
+    <div class="auth-wrap">
+      <div class="auth-brand">
+        <img src="mascot-square.jpg" alt="">
+        <div><b>باتشينو فيتنس</b><span>تتبّع التمارين</span></div>
+      </div>
+      <div id="authBody"></div>
+    </div>
+  </section>
+
+  <!-- ===== الرئيسية ===== -->
+  <section class="screen" id="screen-home" data-screen="home">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="mascot-square.jpg" alt="باتشينو">
+        <div class="brand-txt"><b>باتشينو فيتنس</b><span>تتبّع التمارين</span></div>
+      </div>
+      <button class="icon-btn" data-go="settings" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>
+      </button>
+    </header>
+    <div class="pad" id="homeBody"></div>
+  </section>
+
+  <!-- ===== تسجيل التمرينة ===== -->
+  <section class="screen" id="screen-log" data-screen="log">
+    <header class="topbar log-bar" id="logHead"></header>
+    <div class="pad" id="logBody"></div>
+  </section>
+
+  <!-- ===== مكتبة التمارين ===== -->
+  <section class="screen" id="screen-library" data-screen="library">
+    <header class="topbar">
+      <div class="log-title"><b>مكتبة التمارين</b><span id="libCount">47 تمرين</span></div>
+      <button class="icon-btn" data-go="settings" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>
+      </button>
+    </header>
+    <div class="pad">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="libSearch" type="search" placeholder="دوّر على تمرين…" autocomplete="off" aria-label="بحث">
+      </div>
+      <div class="chips" id="libChips">
+        <button class="chip is-on" data-muscle="all">الكل</button>
+        <button class="chip" data-muscle="صدر">صدر</button>
+        <button class="chip" data-muscle="ظهر">ظهر</button>
+        <button class="chip" data-muscle="أرجل">أرجل</button>
+        <button class="chip" data-muscle="كتف">كتف</button>
+        <button class="chip" data-muscle="بايسبس">بايسبس</button>
+        <button class="chip" data-muscle="ترايسبس">ترايسبس</button>
+        <button class="chip" data-muscle="بطن">بطن</button>
+      </div>
+      <ul class="lib-list" id="libList"></ul>
+      <p class="lib-empty" id="libEmpty" hidden>مفيش تمرين بالاسم ده. جرّب كلمة تانية.</p>
+    </div>
+  </section>
+
+  <!-- ===== التقدّم ===== -->
+  <section class="screen" id="screen-progress" data-screen="progress">
+    <header class="topbar">
+      <div class="log-title"><b>تقدّمك</b><span>سجل · أرقام قياسية · إحصائيات</span></div>
+      <button class="icon-btn" data-go="settings" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>
+      </button>
+    </header>
+    <div class="pad">
+      <div class="seg-bar" id="ptabs">
+        <button class="seg is-on" data-ptab="history">السجل</button>
+        <button class="seg" data-ptab="prs">أرقام قياسية</button>
+        <button class="seg" data-ptab="stats">إحصائيات</button>
+      </div>
+      <div id="progressBody"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== المدرب الذكي ===== -->
+  <section class="screen" id="screen-coach" data-screen="coach">
+    <header class="topbar">
+      <div class="log-title"><b>المدرب الذكي</b><span id="coachStatus"></span></div>
+      <button class="icon-btn" data-go="settings" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg>
+      </button>
+    </header>
+    <div class="pad coach-pad">
+      <div id="coachBanner"></div>
+      <div class="chat" id="chatLog"></div>
+      <div class="chips coach-chips" id="coachChips"></div>
+      <div class="chat-input">
+        <input id="coachInput" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="رسالتك">
+        <button class="send-btn" id="coachSend" aria-label="ابعت">
+          <svg viewBox="0 0 24 24"><path d="M20 4L3 11l6 2 2 6z"/><path d="M20 4l-9 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== البرامج ===== -->
+  <section class="screen" id="screen-programs" data-screen="programs">
+    <header class="topbar log-bar">
+      <button class="icon-btn" data-go="home" aria-label="رجوع">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="log-title"><b>البرامج</b><span>برنامجك الحالي</span></div>
+      <span style="width:42px"></span>
+    </header>
+    <div class="pad" id="programsBody"></div>
+  </section>
+
+  <!-- ===== الإعدادات ===== -->
+  <section class="screen" id="screen-settings" data-screen="settings">
+    <header class="topbar log-bar">
+      <button class="icon-btn" data-go="home" aria-label="رجوع">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="log-title"><b>الإعدادات</b><span>حسابك وبياناتك</span></div>
+      <span style="width:42px"></span>
+    </header>
+    <div class="pad" id="settingsBody"></div>
+  </section>
+
+  <!-- ===== شريط التبويب ===== -->
+  <nav class="tabbar" id="tabbar" style="display:none">
+    <button class="tab" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>الرئيسية
+    </button>
+    <button class="tab" data-tab="log">
+      <svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>التمرينة
+    </button>
+    <button class="tab" data-tab="library">
+      <svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3z"/><path d="M5 4v16"/><path d="M9 8h5"/></svg>المكتبة
+    </button>
+    <button class="tab" data-tab="progress">
+      <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>التقدّم
+    </button>
+    <button class="tab" data-tab="coach">
+      <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-6a8 8 0 0 1 8-8h1a8 8 0 0 1 8 3z"/><path d="M9 12h.01M13 12h.01"/></svg>المدرب
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"></div>
+
+<script src="config.js"></script>
+<script src="exercises.js"></script>
+<script src="program.js"></script>
+<script src="coach.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
